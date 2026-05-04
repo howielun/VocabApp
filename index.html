@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ensures correct scaling on mobile browsers -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocabApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== Header ===== -->
+    <header class="header">
+        <h1>VocabApp</h1>
+        <p class="subtitle">Your Personal English Vocabulary Database</p>
+    </header>
+
+    <!-- ===== Add Word ===== -->
+    <!--
+        The user types a word and presses Enter or clicks Add Word.
+        Translation and other metadata are filled in later via the Edit form.
+    -->
+    <section class="add-section">
+        <div class="input-group">
+            <input
+                type="text"
+                id="wordInput"
+                placeholder="Add a new English word..."
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+            >
+            <button id="addWordBtn" class="btn btn-primary">Add Word</button>
+        </div>
+        <!-- Shown when the user tries to add an empty or duplicate word -->
+        <div class="error-message" id="errorMessage" hidden></div>
+    </section>
+
+    <!-- ===== Pending Words ===== -->
+    <!--
+        Default section for newly added words.
+        Words stay here until the user clicks "Mark Complete".
+    -->
+    <section class="vocab-section">
+        <div class="vocab-header">
+            <h2>Pending</h2>
+            <span class="word-count" id="pendingCount">0 words</span>
+        </div>
+        <!-- Word cards are injected here by app.js -->
+        <div class="vocab-list" id="pendingList">
+            <p class="empty-state">No pending words. Add a word above to get started.</p>
+        </div>
+    </section>
+
+    <!-- ===== Completed Words ===== -->
+    <!--
+        Words the user has finished enriching.
+        Visually separated so the working list stays uncluttered.
+    -->
+    <section class="vocab-section vocab-section--completed">
+        <div class="vocab-header">
+            <h2>Completed</h2>
+            <span class="word-count" id="completedCount">0 words</span>
+        </div>
+        <!-- Word cards are injected here by app.js -->
+        <div class="vocab-list" id="completedList">
+            <p class="empty-state">No completed words yet.</p>
+        </div>
+    </section>
+
+</div><!-- /container -->
+
+<script src="app.js"></script>
+</body>
+</html>
